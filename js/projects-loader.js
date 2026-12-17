@@ -77,16 +77,21 @@
         card.dataset.category = project.category;
 
         const media = el('div', 'pubs-card-media');
+        const showIcon = () => {
+            media.innerHTML = '';
+            const icon = el('i', isApp ? 'fa-solid fa-mobile-screen' : 'fa-solid fa-book');
+            icon.setAttribute('aria-hidden', 'true');
+            media.appendChild(icon);
+        };
         if (project.imageUrl && isSafeUrl(project.imageUrl)) {
             const img = document.createElement('img');
             img.src = project.imageUrl;
             img.alt = project.title;
             img.loading = 'lazy';
+            img.addEventListener('error', showIcon);
             media.appendChild(img);
         } else {
-            const icon = el('i', isApp ? 'fa-solid fa-mobile-screen' : 'fa-solid fa-book');
-            icon.setAttribute('aria-hidden', 'true');
-            media.appendChild(icon);
+            showIcon();
         }
         card.appendChild(media);
 
