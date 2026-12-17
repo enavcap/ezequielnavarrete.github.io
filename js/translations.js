@@ -7,6 +7,7 @@ const translations = {
         'nav.home': 'Home',
         'nav.filmMusic': 'Music for Media',
         'nav.classicRepertoire': 'Classic Repertoire',
+        'nav.projects': 'Projects',
         'nav.about': 'About',
         'nav.contact': 'Contact',
         
@@ -67,6 +68,18 @@ const translations = {
         'repertoire.performedBy': 'Performed by',
         'repertoire.awards': 'Awards',
         
+        // Projects & Publications page
+        'projects.title': 'Projects & Publications',
+        'projects.subtitle': 'Educational publications and music apps',
+        'projects.filterAll': 'All',
+        'projects.filterPublications': 'Publications',
+        'projects.filterApps': 'Apps',
+        'projects.typePublication': 'Publication',
+        'projects.typeApp': 'App',
+        'projects.viewPublication': 'View publication',
+        'projects.openApp': 'Open app',
+        'projects.empty': 'Coming soon.',
+
         // Music for Media page
         'media.title': 'Music for Media',
         'media.subtitle': 'Original scores and soundtracks for film, television, and digital media',
@@ -98,6 +111,7 @@ const translations = {
         'nav.home': 'Inicio',
         'nav.filmMusic': 'Música para Medios',
         'nav.classicRepertoire': 'Repertorio Clásico',
+        'nav.projects': 'Proyectos',
         'nav.about': 'Acerca de',
         'nav.contact': 'Contacto',
         
@@ -157,6 +171,18 @@ const translations = {
         'repertoire.performedBy': 'Interpretada por',
         'repertoire.awards': 'Premios',
         
+        // Página de Proyectos y Publicaciones
+        'projects.title': 'Proyectos y Publicaciones',
+        'projects.subtitle': 'Publicaciones educativas y apps musicales',
+        'projects.filterAll': 'Todos',
+        'projects.filterPublications': 'Publicaciones',
+        'projects.filterApps': 'Apps',
+        'projects.typePublication': 'Publicación',
+        'projects.typeApp': 'App',
+        'projects.viewPublication': 'Ver publicación',
+        'projects.openApp': 'Abrir app',
+        'projects.empty': 'Próximamente.',
+
         // Página de Música para Medios
         'media.title': 'Música para Medios',
         'media.subtitle': 'Bandas sonoras originales para cine, televisión y medios digitales',
@@ -193,6 +219,7 @@ function setLanguage(lang) {
     document.documentElement.setAttribute('lang', lang);
     updatePageContent();
     updateLanguageToggle();
+    document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang } }));
 }
 
 function updatePageContent() {
