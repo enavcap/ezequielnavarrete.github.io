@@ -606,6 +606,27 @@
                 font-size: 0.6rem;
             }
         }
+    
+        /* Keep the header on one line on laptop-size screens (6 menu items + language + social icons) */
+        @media (min-width: 1025px) and (max-width: 1600px) {
+            .nav-links { gap: 18px; }
+            .nav-right { gap: 20px; }
+            .social-links { gap: 14px; margin-left: 10px; margin-right: 0; }
+            .social-links a { font-size: 1.4rem; }
+        }
+        @media (min-width: 1025px) and (max-width: 1400px) {
+            #header { padding-left: 24px; padding-right: 24px; }
+            .logo-text a { font-size: 1.5rem; }
+            .logo-subtitle { font-size: 0.7rem; }
+            .nav-links { gap: 14px; }
+            .nav-right { gap: 14px; }
+            .social-links { gap: 10px; }
+            .social-links a { font-size: 1.2rem; }
+        }
+        @media (min-width: 1025px) and (max-width: 1250px) {
+            .social-links { display: none; }
+        }
+
     </style>
     <script src="js/clean-urls.js"></script>
 </head>
